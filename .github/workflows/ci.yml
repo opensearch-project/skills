@@ -137,10 +137,12 @@ jobs:
           echo "JAVA${{ matrix.java }}_HOME=$JAVA_HOME_${{ matrix.java }}_${{ runner.arch }}" >> $GITHUB_ENV
 
       - name: Build and Test
+        shell: bash
         run: |
           ./gradlew build -Druntime.java=${{ matrix.java }}
 
       - name: Publish to Maven Local
+        shell: bash
         run: |
           ./gradlew publishToMavenLocal -Druntime.java=${{ matrix.java }}
           
